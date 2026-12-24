@@ -9,9 +9,9 @@
 // Seat:        BITS-CODEGEN
 // Owner:       Citadel Nexus Inc.
 // Created:     2026-09-22
-// Depends:     apps/edge/src/graph.js, apps/edge/src/public-api.js
+// Depends:     apps/edge/src/graph.js, apps/edge/src/journal.js, apps/edge/src/public-api.js
 // EnumType:    Service
-// EnumEdges:   FRONTS apps/web; PROXIES /api/v1/public/* VIA apps/edge/src/public-api.js
+// EnumEdges:   FRONTS apps/web; CALLS apps/edge/src/journal.js; PROXIES /api/v1/public/* VIA apps/edge/src/public-api.js
 // DAG Node:    none
 // Intent:      Set the response security headers for buildanddo.com and www at the edge.
 // ───────────────────────────────────────────────────────────────
@@ -39,6 +39,7 @@
  */
 
 import { handleGraphMatch } from './graph.js';
+import { handleJournal } from './journal.js';
 import { handlePublicApi } from './public-api.js';
 
 const ALLOW_POSTHOG = ['https://us.i.posthog.com', 'https://us-assets.i.posthog.com'];
@@ -91,6 +92,11 @@ export default {
 		// graph read never pays for a round trip to an origin that would 404 it anyway.
 		const graph = await handleGraphMatch(request, env);
 		if (graph) return graph;
+
+		// The blog's approved guildmaster posts. One exact path, matched before the proxy below, which
+		// would otherwise forward it to a backend that has no such route.
+		const journal = await handleJournal(request);
+		if (journal) return journal;
 
 		// The voice agent's tool URLs, forwarded to the backend routes that answer them. Also null
 		// for everything else - /api/webhooks/* included - and its answers are JSON, which the
