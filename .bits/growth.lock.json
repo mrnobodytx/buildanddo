@@ -383,7 +383,7 @@
     "pocketbase_hooks": 36,
     "pocketbase_migrations": 74,
     "readmes": 51,
-    "tracked_files": 1974
+    "tracked_files": 1978
   },
   "systems": {
     "apps/career": {
@@ -420,22 +420,22 @@
     },
     "apps/edge": {
       "cgrf_coverage": 1.0,
-      "cgrf_files": 8,
-      "files": 10,
+      "cgrf_files": 10,
+      "files": 12,
       "lines": {
         "data": 80,
-        "javascript": 1226
+        "javascript": 1418
       },
       "readme": false,
-      "source_files": 8,
-      "source_lines": 1226,
+      "source_files": 10,
+      "source_lines": 1418,
       "srs_codes": [
         "SRS-BUILDANDDO-BUDDI-002",
         "SRS-BUILDANDDO-CF-IDS-001",
         "SRS-BUILDANDDO-UPGRADE-001",
         "SRS-CN-ENTITY-CATALOGUE-001"
       ],
-      "test_files": 4
+      "test_files": 5
     },
     "apps/estate": {
       "cgrf_coverage": 1.0,
@@ -583,19 +583,19 @@
       "test_files": 3
     },
     "apps/web": {
-      "cgrf_coverage": 0.7697,
-      "cgrf_files": 381,
-      "files": 533,
+      "cgrf_coverage": 0.7706,
+      "cgrf_files": 383,
+      "files": 535,
       "lines": {
         "css": 1101,
         "data": 1449,
         "html": 22,
-        "javascript": 79310,
+        "javascript": 79520,
         "markdown": 129
       },
       "readme": true,
-      "source_files": 495,
-      "source_lines": 80433,
+      "source_files": 497,
+      "source_lines": 80643,
       "srs_codes": [
         "SRS-BUILDANDDO-BUDDI-001",
         "SRS-BUILDANDDO-BUDDI-003",
@@ -624,7 +624,7 @@
         "SRS-BUILDANDDO-WITNESS-001",
         "SRS-BUILDANDDO-WORKSPACE-001"
       ],
-      "test_files": 139
+      "test_files": 140
     },
     "apps/world_twin": {
       "cgrf_coverage": 1.0,
@@ -861,13 +861,13 @@
     }
   },
   "totals": {
-    "cgrf_coverage": 0.8482,
-    "files": 1166,
-    "source_lines": 190814,
+    "cgrf_coverage": 0.8488,
+    "files": 1170,
+    "source_lines": 191216,
     "systems": 25,
     "systems_with_readme": 5,
     "systems_with_tests": 23,
-    "test_files": 276,
+    "test_files": 278,
     "test_files_unattributed": 130
   }
 }

@@ -45,6 +45,8 @@ const password = 'Synthetic-private-password-9!';
 const submit = () => ({ preventDefault() {} });
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
 const tick = () => new Promise((resolve) => setImmediate(resolve));
+// The journal read has its own suite (BlogPosts.test.jsx). Here the page has no posts to show.
+const noJournal = { loadJournalPosts: async () => [] };
 // Keep source positions for coverage of the adapter body; only linking is replaced.
 const moduleCode = (code) => code.replace(/^import\s[\s\S]*?;\s*$/gm, (statement) => statement.replace(/[^\n]/g, ' ')).replaceAll('import.meta.env', '__env')
     .replace(/^export\s*\{[^}]+\};?\s*$/gm, (statement) => statement.replace(/[^\n]/g, ' '))
@@ -752,7 +754,7 @@ test('all pricing plans emit enquiry intent only and never read APIs or claim pu
 });
 
 test('blog details emit exactly once per closed-to-open transition, never article IDs or text', () => {
-    const f = fixture('/blog'), h = handlers(f, 'pages/BlogPage.jsx', 'BlogPage', ['toggleArticle']), a = { open: false, id: privateText }, b = { open: true, textContent: privateText };
+    const f = fixture('/blog'), h = handlers(f, 'pages/BlogPage.jsx', 'BlogPage', ['toggleArticle'], { globals: noJournal }), a = { open: false, id: privateText }, b = { open: true, textContent: privateText };
     h.read().toggleArticle({ currentTarget: a }); assert.equal(f.actions.length, 0);
     a.open = true; h.read().toggleArticle({ currentTarget: a }); h.read().toggleArticle({ currentTarget: a });
     observed(f, f.names.ARTICLE_OPEN, 'opened', 'user_requested'); assert.equal(f.actions.length, 1);
@@ -1104,7 +1106,7 @@ test('throwing telemetry SDKs cannot change navigation, filtering, profile looku
     const header = handlers(f, 'components/site/Header.jsx', 'Header', ['clickCta', 'setOpen', 'open'], { globals: { useRoomsLive: () => false } });
     header.read().setOpen(true); header.read().clickCta('/app', true); assert.equal(header.read().open, false);
     const pricing = handlers(f, 'pages/PricingPage.jsx', 'PricingPage', ['selectPlan']); assert.doesNotThrow(() => pricing.read().selectPlan('pilot'));
-    const blog = handlers(f, 'pages/BlogPage.jsx', 'BlogPage', ['toggleArticle']); assert.doesNotThrow(() => blog.read().toggleArticle({ currentTarget: { open: true } }));
+    const blog = handlers(f, 'pages/BlogPage.jsx', 'BlogPage', ['toggleArticle'], { globals: noJournal }); assert.doesNotThrow(() => blog.read().toggleArticle({ currentTarget: { open: true } }));
     const persona = handlers(f, 'pages/PersonaProfilePage.jsx', 'PersonaProfilePage', ['persona'], {
         preamble: 'function UnknownPersona', end: '\n    if (!persona)', globals: { useParams: () => ({ slug: 'forge' }) },
     });

@@ -933,7 +933,7 @@
       "wired_into_ci": true
     }
   ],
-  "generated_at": "2026-12-24T11:47:11.524742+00:00",
+  "generated_at": "2026-12-24T13:08:58.764561+00:00",
   "governance": {
     "files": {
       ".bits/context.md": true,
@@ -1734,7 +1734,7 @@
         "why": "Competition readiness requires an evidence-backed learning-through-work journey, a reproducible replay and actual submission criteria."
       }
     ],
-    "source_sha256": "cf4c358312c56475baa7ff083c2cd8184ca51719976e584dddd8e056a6a404fd",
+    "source_sha256": "8350a183632a347af921e0f66041cec88fc7be88dd4ced2511cc31fc331f1c9d",
     "state": "PASS"
   },
   "summary": {
