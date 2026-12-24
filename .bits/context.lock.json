@@ -933,7 +933,7 @@
       "wired_into_ci": true
     }
   ],
-  "generated_at": "2026-12-24T10:31:09.890207+00:00",
+  "generated_at": "2026-12-24T11:47:11.524742+00:00",
   "governance": {
     "files": {
       ".bits/context.md": true,
@@ -1654,8 +1654,8 @@
     "services": [
       "praxis_evidence"
     ],
-    "tracked_files": 1975,
-    "web_source_files": 415
+    "tracked_files": 1979,
+    "web_source_files": 417
   },
   "schema_version": 1,
   "sprint_readiness": {
@@ -1734,7 +1734,7 @@
         "why": "Competition readiness requires an evidence-backed learning-through-work journey, a reproducible replay and actual submission criteria."
       }
     ],
-    "source_sha256": "627a3cdb1e2c52d444b9f9173e9585a00e9ed89653e6447b7cf322647b50cc12",
+    "source_sha256": "cf4c358312c56475baa7ff083c2cd8184ca51719976e584dddd8e056a6a404fd",
     "state": "PASS"
   },
   "summary": {
@@ -1749,7 +1749,7 @@
     "js_runners": [
       "vitest"
     ],
-    "js_test_files": 135,
+    "js_test_files": 137,
     "js_test_script": true,
     "junit_configured": true,
     "python_suite_entrypoints": [

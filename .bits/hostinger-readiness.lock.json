@@ -8,7 +8,7 @@
     ".bits/hostinger-readiness.json": "714e16424dba319a362926ed0a5e588d7440923398ec6407c6667f08226407fc",
     ".bits/out/VCC-BUILDANDDO-UPGRADE-001/mutual-development-dogfood.json": "abdf3aa506f5f5349a2fd5b420d06aadc6dc679e94fbc2eb66f51d39318bcc5e",
     ".bits/queue/VCC-BUILDANDDO-UPGRADE-001.md": "917252ed64750669e0ca521b6659c3e7a65d8e312d5290b7ed0053c00bdcaf5d",
-    ".bits/srs/SRS-BUILDANDDO-UPGRADE-001.md": "2e7a945a83ae361eccda3f1bc1d02ed335dbaa1f0aff3693c9a386868baef113",
+    ".bits/srs/SRS-BUILDANDDO-UPGRADE-001.md": "378a99d3e598ef4dca683ae4352f36248fdcc86c6267a7f32e955ed6000b513f",
     ".bits/submission-policy.json": "5d3ba33d150204428d48aba3a7311d3f3d5ca1c5ebbeb8262324647f6381456e",
     ".gitlab-ci.yml": "b865f149740438b678705c1e7abd53ac0eb0de516c26877b56cd1a3d7794de1f",
     ".gitlab/ci/day21-submission.yml": "5c748e6e2e3a81a8468818df77abc43c9957d9d133aa7aa4bc5238fcecbf5a32",

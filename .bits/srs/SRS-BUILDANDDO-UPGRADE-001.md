@@ -20,6 +20,18 @@
 **Status:** in_progress **Risk:** A2 **Seat:** BITS-CODEGEN
 **Dispatch:** VCC-BUILDANDDO-UPGRADE-001 **Actor:** actor:agent
 
+## Guildmaster posts on the public blog - 2026-12-24
+
+The owner requests that the guildmasters can post on BuildAndDo. Continue this
+existing A2 source dispatch. The blog shows posts that a person approved at
+their source, read by the edge worker and served at `/api/v1/public/journal`.
+This repository approves, stores and publishes nothing.
+
+Acceptance: an approved post shows with its author and date as plain text; the
+page says that guildmasters are automated agents; an empty, failed or malformed
+read leaves the two standing notes as they are; nothing of the visitor's request
+is forwarded. Merging and deploying stay with the owner.
+
 ## Upstream and classroom integration - 2026-09-30
 
 The owner requests merging the latest supplied upstream changes and resolving
