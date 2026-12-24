@@ -154,8 +154,16 @@ describe('MissionsPage', () => {
     });
     it('requires a complete plan and explicit approval instead of offering arbitrary stage jumps', async () => {
         const user = setupUser();
-        const incomplete = createMockMission({ title: 'Incomplete proposal' });
-        const ready = createMockMission({ title: 'Ready proposal', mission_plan: fullPlan() });
+        // The page lists the newest first, so equal ages would leave the order to the clock's last tick.
+        const incomplete = createMockMission({
+            title: 'Incomplete proposal',
+            created: '2026-09-02T09:00:00.000Z',
+        });
+        const ready = createMockMission({
+            title: 'Ready proposal',
+            created: '2026-09-01T09:00:00.000Z',
+            mission_plan: fullPlan(),
+        });
         pb.__setRecords('missions', [incomplete, ready]);
         renderWithProviders(<MotionProvider><MissionsPage /></MotionProvider>);
         const list = within(await screen.findByRole('list', { name: 'Missions' }));

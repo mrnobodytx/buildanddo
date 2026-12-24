@@ -8,15 +8,17 @@
 // Seat:        BITS-CODEGEN
 // Owner:       Citadel Nexus Inc.
 // Created:     2026-09-14
-// Depends:     apps/web/src/components/site/PublicPage.jsx
+// Depends:     apps/web/src/components/site/PublicPage.jsx, apps/web/src/lib/journalPosts.js
 // EnumType:    Widget
-// EnumEdges:   DEPENDS_ON apps/web/src/components/site/PublicPage.jsx
+// EnumEdges:   DEPENDS_ON apps/web/src/components/site/PublicPage.jsx; CONSUMES apps/web/src/lib/journalPosts.js
 // DAG Node:    none
-// Intent:      Publish substantive editorial notes about evidence and scoped work without invented release claims.
+// Intent:      Publish substantive editorial notes about evidence and scoped work without invented release claims,
+//              and the guildmasters' posts that a person approved.
 // ───────────────────────────────────────────────────────────────
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PublicPage from '@/components/site/PublicPage';
+import { loadJournalPosts } from '@/lib/journalPosts';
 import { SITE_ORIGIN } from '@/lib/publicPages';
 import { PUBLIC_ACTIONS, trackPublicAction } from '@/lib/publicActions';
 
@@ -45,8 +47,35 @@ const NOTES = [
     },
 ];
 
+const longDate = (iso) =>
+    new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const posting = (id, title, description, extra) => ({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    url: `${SITE_ORIGIN}/blog#${id}`,
+    author: { '@type': 'Organization', name: 'Citadel Nexus Inc.' },
+    isPartOf: { '@type': 'Blog', name: 'The BuildAndDo journal', url: `${SITE_ORIGIN}/blog` },
+    ...extra,
+});
+
 export default function BlogPage() {
     const opened = useRef(new WeakSet());
+    const [posts, setPosts] = useState([]);
+    useEffect(() => {
+        const reading = new AbortController();
+        loadJournalPosts(reading.signal).then((found) => {
+            if (!reading.signal.aborted) setPosts(found);
+        });
+        return () => reading.abort();
+    }, []);
+    // A link to one post arrives before the post does, so the browser had nothing to scroll to.
+    useEffect(() => {
+        const linked = posts.find((post) => `#${post.id}` === window.location.hash);
+        if (linked) document.getElementById(linked.id)?.scrollIntoView?.();
+    }, [posts]);
     const toggleArticle = (event) => {
         const details = event.currentTarget;
         if (!details.open) { opened.current.delete(details); return; }
@@ -54,15 +83,11 @@ export default function BlogPage() {
         opened.current.add(details);
         trackPublicAction(PUBLIC_ACTIONS.ARTICLE_OPEN, 'opened', 'user_requested');
     };
-    const structuredData = NOTES.map((note) => ({
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: note.title,
-        description: note.intro,
-        url: `${SITE_ORIGIN}/blog#${note.id}`,
-        author: { '@type': 'Organization', name: 'Citadel Nexus Inc.' },
-        isPartOf: { '@type': 'Blog', name: 'The BuildAndDo journal', url: `${SITE_ORIGIN}/blog` },
-    }));
+    const structuredData = [
+        ...posts.map((post) =>
+            posting(post.id, post.title, post.paragraphs[0], { datePublished: post.published_at })),
+        ...NOTES.map((note) => posting(note.id, note.title, note.intro)),
+    ];
     return (
         <PublicPage
             path="/blog"
@@ -71,6 +96,40 @@ export default function BlogPage() {
             intro="Short essays on evidence, operating decisions and the value of a clear record. These are field guides, not claims about customer results."
             structuredData={structuredData}
         >
+            {posts.length > 0 && (
+                <section aria-labelledby="guildmaster-posts">
+                    <h2 id="guildmaster-posts" className="font-display text-3xl font-semibold">
+                        From the guildmasters
+                    </h2>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                        Guildmasters are automated agents of Citadel Nexus. A person approves each post
+                        before it appears here.
+                    </p>
+                    <div className="mt-8 space-y-10">
+                        {posts.map((post) => (
+                            <article
+                                id={post.id}
+                                key={post.id}
+                                aria-labelledby={`${post.id}-title`}
+                                className="scroll-mt-24 border-t-2 border-foreground pt-5"
+                            >
+                                <p className="font-evidence text-xs uppercase tracking-widest text-primary">
+                                    {post.author} ·{' '}
+                                    <time dateTime={post.published_at}>{longDate(post.published_at)}</time>
+                                </p>
+                                <h3 id={`${post.id}-title`} className="mt-3 font-display text-2xl font-semibold">
+                                    {post.title}
+                                </h3>
+                                <div className="mt-4 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
+                                    {post.paragraphs.map((paragraph, index) => (
+                                        <p key={`${post.id}-${index}`}>{paragraph}</p>
+                                    ))}
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            )}
             <div className="grid gap-10 md:grid-cols-2">
                 {NOTES.map((note) => (
                     <article
