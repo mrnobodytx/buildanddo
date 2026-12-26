@@ -1,0 +1,163 @@
+{
+  "version": "2026.12.fakes.1",
+  "lessons": [
+    {
+      "id": "bdofakesscams01",
+      "slug": "spotting-fakes-and-scams",
+      "title": "Spotting fakes and scams",
+      "summary": "Judge seven made-up messages, learn three checks that work even on a perfect fake, and know what to do if you already paid.",
+      "category": "Online safety",
+      "effort_minutes": 15,
+      "prerequisites": "None. This lesson does not need a workspace.",
+      "order": 29,
+      "lesson": {
+        "schema_version": 1,
+        "outcomes": [
+          "Sort a message into looks fine, check first or walk away, and say what decided it.",
+          "Check a photo, a name and a phone number without using anything the message gave you.",
+          "Explain why a fake check can look good for weeks.",
+          "Know the first call to make if you already paid or shared something."
+        ],
+        "why": "Fake profiles, job offers and voices now read and sound like real ones. The FBI says AI pictures and voices are often hard to tell from real people, so looking harder is not enough. Checking the story takes a few minutes and works even when the fake is perfect.",
+        "preparation": [
+          "Have your phone ready, with one message from someone you have never met.",
+          "Every person, business and message in this lesson is made up.",
+          "The advice covers the United States."
+        ],
+        "sections": [
+          {
+            "heading": "How a fake works on you",
+            "paragraphs": [
+              "A scam message needs three things: a story you want or fear, a reason to hurry, and a way to take something from you. The story changes every week. The other two hardly change at all.",
+              "What they take is money that is hard to get back, or a key to your accounts. Gift cards, crypto, wires and payment apps move fast and are hard to reverse. A login code or a password opens the door for them.",
+              "Odd hands, wrong shadows, stiff faces and lag can still give away a fake picture or video. Treat them as a bonus. A picture with nothing wrong in it proves nothing."
+            ]
+          },
+          {
+            "heading": "Seven messages: decide before you read on",
+            "paragraphs": [
+              "Write down one answer for each: looks fine, check first, or walk away. The next section goes through them in the same order."
+            ],
+            "steps": [
+              "Quillmoor Remote Staffing, a text from a number you do not know: \"We saw your resume. Data entry from home, $45 an hour, no interview needed. We will mail a check for your equipment. Deposit it, then send what is left to our supplier.\"",
+              "Marisol at Tumbledown Bakery, an email from a customer you have worked with: \"Invoice 114 looks right, thank you. I will pay it Friday through the link on your invoice. Call the shop if anything changes.\"",
+              "Daniel, 38, a dating app match from nine days ago: \"I have never felt this way so fast. I am an engineer on an oil rig, so my camera does not work out here. My tools are stuck in customs. Could you help with $600? Gift cards are fastest.\"",
+              "Your bank's fraud team, a phone call with your bank's name on the screen: \"We have blocked a $412 charge in Ohio. To cancel it, read me the 6-digit code we just texted you.\"",
+              "Brindlecove Paper Supply, an email from a supplier you pay every month: \"We have changed banks. Please send this month's $1,180 to the new account on the attached invoice.\"",
+              "Your brother, a voice message from a new number: \"It is me. I wrecked the car and my phone is dead. I need $900 in the next hour. Please do not tell Mom.\"",
+              "Renee at Fernwick Lane Dental, an email about a job you applied for: \"Thanks for applying for the front desk job. Can you come to the office Tuesday at 10 to meet the team? There is nothing to pay.\""
+            ]
+          },
+          {
+            "heading": "What gives each one away",
+            "steps": [
+              "Quillmoor: walk away. It is a fake check scam. Real employers do not mail you a check and ask you to pass money on. High pay with no interview, for a job you never applied for, points the same way.",
+              "Marisol: looks fine. You know this customer, the invoice is yours, and nothing new is asked of you. If you chose to check first, that is fine too. Checking a real message costs a minute.",
+              "Daniel: walk away. Fast feelings, a faraway job and no way to meet are common signs of a romance scam. Never send money or gifts to someone you have not met in person.",
+              "The bank call: walk away, which here means hang up. The code lets the caller into your account, and anyone who asks you for one is a scammer. The name on your screen can be faked. Call the number on your card.",
+              "Brindlecove: check first. It could be true. Criminals also break into real email threads and swap the bank details. Call the number on an older invoice, not the one in this email.",
+              "Your brother: check first. A short clip is enough to copy a voice, and hurry plus secrecy is the warning. Call the number you already have. If nobody answers, ask someone else in the family.",
+              "Renee: looks fine. You applied, they want to meet, and they ask for no money or private numbers. Look up the office address yourself before you go."
+            ]
+          },
+          {
+            "heading": "Three checks that beat a good eye",
+            "steps": [
+              "Find the number yourself. Stop replying or hang up. Get the number from your card, an old bill or the company's own site, then call. Never use the number in the message.",
+              "Look up the photo and the name. Run the photo through a reverse image search, and search the name with the words scam or complaint. The same face under another name means stop. Finding nothing does not prove they are real.",
+              "See what they ask for. Stop if a stranger wants a login code, a gift card, crypto, a wire, or part of a check sent back. No good story makes that safe."
+            ]
+          },
+          {
+            "heading": "Worked example - illustrative data",
+            "paragraphs": [
+              "You have $300 in the bank. A new boss mails you a check for $1,900: $400 is your pay, and $1,500 goes on to a supplier.",
+              "Day 1: you deposit the check and your balance shows $2,200. Banks have to make the money available quickly. That does not mean the check is good.",
+              "Day 2: you send $1,500 to the supplier. Your balance shows $700. The money you sent was real, and it is gone.",
+              "Weeks later the bank finds the check is fake and takes back the full $1,900. Your balance is minus $1,200. You owe that to the bank, and the boss has stopped answering.",
+              "The balance on your screen was never the test. The request to send part of a check to someone else was."
+            ]
+          },
+          {
+            "heading": "If you already paid or shared something",
+            "paragraphs": [
+              "It happens to careful people. Speed matters most, so make the right call first, then report it at ReportFraud.ftc.gov. For online crime, also report it to the FBI at ic3.gov.",
+              "Watch for the second scam. Someone may offer to win your money back for a fee. Anyone who wants payment first is another scammer."
+            ],
+            "steps": [
+              "Card: call the number on the back, say the charge was fraud and ask for a refund.",
+              "Bank transfer or Zelle: call your bank now and ask it to reverse the payment.",
+              "Payment app: report it in the app and ask it to reverse the payment. If a card or bank paid for it, call them too.",
+              "Gift card: contact the company on the card and ask for a refund. Keep the card and the receipt.",
+              "Wire: call the wire company or your bank and ask it to reverse the wire.",
+              "Crypto: contact the exchange or machine operator and say it was fraud. It is often hard to get back.",
+              "Password or code: change that password everywhere you used it and turn on two-step sign-in. If it was for your bank, call the bank first.",
+              "Social Security number: go to IdentityTheft.gov and follow the plan it gives you."
+            ]
+          }
+        ],
+        "exercise": {
+          "prompt": "Pick one message on your own phone from someone you have never met: a job offer, a buyer or a new follower. Work down the list before you answer it. Keep the message to yourself; do not paste it into the workspace.",
+          "checklist": [
+            "I did not click, pay or reply before starting.",
+            "I looked up the photo or the name, along with the word scam.",
+            "I found a phone number or website myself, not in the message.",
+            "I read it once more for a code, a gift card, crypto, a wire or a check.",
+            "I told one person I trust about it.",
+            "My family has a secret word for emergencies, or I have asked them to pick one."
+          ]
+        },
+        "check": {
+          "question": "A supplier you pay every month emails you new bank details for this month's payment. What do you do first?",
+          "choices": [
+            "Pay the new account, because the email came from their usual address.",
+            "Reply to the email and ask whether the change is real.",
+            "Call the supplier on a number from an older invoice."
+          ]
+        },
+        "references": [
+          {
+            "label": "FTC: fake check scams",
+            "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+          },
+          {
+            "label": "FTC: job scams",
+            "url": "https://consumer.ftc.gov/articles/job-scams"
+          },
+          {
+            "label": "FTC: romance scams",
+            "url": "https://consumer.ftc.gov/articles/what-know-about-romance-scams"
+          },
+          {
+            "label": "FTC: verification codes",
+            "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it"
+          },
+          {
+            "label": "FTC: AI voices in family emergencies",
+            "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+          },
+          {
+            "label": "FTC: what to do if you were scammed",
+            "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+          },
+          {
+            "label": "FTC: refund and recovery scams",
+            "url": "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+          },
+          {
+            "label": "FBI: business email scams",
+            "url": "https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/business-email-compromise"
+          },
+          {
+            "label": "FBI: how criminals use AI",
+            "url": "https://www.ic3.gov/PSA/2024/PSA241203"
+          },
+          {
+            "label": "FBI: checking who is really writing",
+            "url": "https://www.ic3.gov/PSA/2025/PSA250515"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# --- CGRF Header ------------------------------------------------
+# File:        apps/pocketbase/pb_migrations/data/spotting-fakes-lessons.json.cgrf.yaml
+# Stage:       07_BUILD
+# SRS:         SRS-BUILDANDDO-UPGRADE-001
+# CAPS:        pending
+# CK:          pending
+# Dispatch:    VCC-BUILDANDDO-UPGRADE-001
+# Seat:        C-ONE
+# Owner:       Citadel Nexus Inc.
+# Created:     2026-12-26
+# Depends:     apps/pocketbase/pb_migrations/data/spotting-fakes-lessons.json
+# EnumType:    ConfigDoc
+# EnumEdges:   VALIDATES apps/pocketbase/pb_migrations/data/spotting-fakes-lessons.json
+# DAG Node:    none
+# Intent:      Describe one public lesson on spotting fake profiles, messages and voices.
+# ----------------------------------------------------------------
+file: apps/pocketbase/pb_migrations/data/spotting-fakes-lessons.json
+curriculum_version: '2026.12.fakes.1'
+lesson_count: 1
+purpose: Teach people to check the story behind a message, not only how it looks, and what to do after paying or sharing something.
+provenance: Written from FTC and FBI consumer pages read on 2026-12-25, listed in the lesson's references. Every person, business and message in it is made up.

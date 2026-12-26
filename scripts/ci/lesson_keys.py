@@ -16,6 +16,7 @@
 #              CONSUMES apps/pocketbase/pb_migrations/data/authority-repairs-lessons.json;
 #              CONSUMES apps/pocketbase/pb_migrations/data/broadcast-classroom-lessons.json;
 #              CONSUMES apps/pocketbase/pb_migrations/data/agent-mail-intake-lessons.json;
+#              CONSUMES apps/pocketbase/pb_migrations/data/spotting-fakes-lessons.json;
 #              CONSUMES .bits/hostinger-readiness.lock.json; VERIFIED_BY tests/upgrade/test_lesson_keys.py
 # Intent:      Export, verify, synthesise and strip knowledge-check answer keys without ever printing
 #              one, so the private key file and the public curriculum can be proved to agree.
@@ -91,6 +92,7 @@ CURRICULA = (
     "authority-repairs-lessons.json",
     "broadcast-classroom-lessons.json",
     "agent-mail-intake-lessons.json",
+    "spotting-fakes-lessons.json",
 )
 READINESS_LOCK = ".bits/hostinger-readiness.lock.json"
 KEY_MEMBERS = ("answer", "explanation")
