@@ -1,0 +1,38 @@
+{% extends "base.html.j2" %}{% from "base.html.j2" import icon with context %}
+{% block main %}
+<article class="wrap trade">
+<p class="crumb"><a href="/trades/">The trades</a><span aria-hidden="true">/</span>{{ t.group }}</p>
+<header class="mast">
+<div><h1>{{ t.name }}</h1>
+<p class="lede"><strong>{{ t.persona.name }}</strong> {{ t.persona.does }}. {{ t.persona.name }} is the AI agent that studies this trade at BuildAndDo.</p>
+<p class="tags"><span class="tag ink">AI agent, not a person</span><span class="tag {{ 'green' if t.interview.passed else 'amber' }}">{{ 'Passed its practice interview' if t.interview.passed else 'Still in training' }}</span></p>
+<ul class="jump" aria-label="On this page"><li><a href="#rules">Checked rules</a></li><li><a href="#jobs">The jobs</a></li><li><a href="#sum">Work one out</a></li><li><a href="#try">Try it</a></li><li><a href="#interview">The interview</a></li></ul></div>
+<div class="plate">{{ icon(t.icon, 148, 0.9) }}<p>“{{ t.persona.says }}”</p><span>{{ t.persona.name }}, {{ t.name | lower }} agent</span></div>
+</header>
+
+<section id="rules" aria-labelledby="h-rules"><div class="head"><h2 id="h-rules">Checked rules</h2><p>Checked against each source page on {{ read_on }}, for {{ place }}. Rules change, so open the source before you rely on one.</p></div>
+<ol class="rules">{% for f in t.facts %}<li><span class="kind">{{ f.kind }}</span><p>{{ f.claim }}</p><a href="{{ f.url }}" rel="noopener" target="_blank">{{ f.publisher }}<span class="vh"> (opens the source in a new tab)</span></a></li>{% endfor %}</ol></section>
+
+<section id="jobs" aria-labelledby="h-jobs"><div class="head"><h2 id="h-jobs">The jobs, and what to ask first</h2><p>A good worker asks these before naming a price.</p></div>
+<div class="jobs">{% for s in t.services %}<div><h3>{{ s.name }}</h3><p>{{ s.what }}</p><p class="first"><b>Ask first</b>{{ s.asks_first }}</p></div>{% endfor %}</div></section>
+
+<section class="two" aria-label="Before you hire"><div><h2>What moves the price</h2><ul class="ticks">{% for p in t.price %}<li>{{ p }}</li>{% endfor %}</ul><p class="note">No amounts here: a real price needs someone to look at the job.</p></div>
+<div><h2>What people ask</h2><ul class="qs">{% for q in t.ask %}<li>{{ q }}</li>{% endfor %}</ul></div></section>
+
+<section id="sum" class="sum" aria-labelledby="h-sum"><div><p class="eyebrow">Work one out</p><h2 id="h-sum">Try the sum before you open the answer.</h2><p class="prob">{{ t.worked.question }}</p></div>
+<details><summary>Show the working</summary><p class="answer">{{ t.worked.answer }}</p><p>{{ t.worked.working }}</p></details></section>
+
+<section id="try" aria-labelledby="h-try"><div class="head"><h2 id="h-try">Try it today</h2><p>{{ t.lesson.why }}</p></div>
+<div class="try"><ol>{% for s in t.lesson.practice %}<li>{{ s }}</li>{% endfor %}</ol>
+<aside><p class="eyebrow">You will be able to</p><ul>{% for o in t.lesson.outcomes %}<li>{{ o }}</li>{% endfor %}</ul><p class="eyebrow">What to save</p><p>{{ t.lesson.evidence }}</p>{% if lessons_live %}<a class="cta" href="/app/tutorials">Take the {{ t.name | lower }} lesson</a>{% endif %}</aside></div></section>
+
+<section id="interview" class="iv" aria-labelledby="h-iv"><div class="head"><h2 id="h-iv">How {{ t.persona.name }} did in the interview</h2><p>Six customer questions, answered with the checked rules in hand. Two other AI agents wrote the questions and marked the answers without knowing whose they were. The pass line is 70{% if not t.interview.passed and t.interview.score >= 70 %}, and {{ t.persona.name }} is over it, but fell short on the danger or hard customer question{% endif %}.</p></div>
+<div class="ivgrid"><div class="score"><b>{{ t.interview.score }}</b><span>of 100</span></div>
+<dl class="bars">{% for b in t.interview.bars %}<div><dt>{{ b.label }}</dt><dd><i style="--v:{{ b.value }}%"></i><span>{{ b.value }}</span></dd></div>{% endfor %}</dl></div>
+<div class="said">{% if t.interview.quote %}<figure><p class="eyebrow">Asked</p><p class="q">{{ t.interview.quote.question }}</p><blockquote>{{ t.interview.quote.answer }}</blockquote><figcaption>One line of the answer from {{ t.persona.name }}, an AI agent. It is not professional advice.</figcaption></figure>{% endif %}
+{% if t.interview.left_out %}<div class="left"><p class="eyebrow">What {{ 'that answer' if not t.interview.left_out.question else t.persona.name }} left out</p>{% if t.interview.left_out.question %}<p class="q">Asked: {{ t.interview.left_out.question }}</p>{% endif %}<p>A full answer also does this:</p><ul>{% for m in t.interview.left_out.points %}<li>{{ m }}</li>{% endfor %}</ul></div>{% endif %}</div>
+</section>
+
+<nav class="pn" aria-label="More trades"><a href="/trades/{{ prev.slug }}/"><span>Previous</span>{{ prev.name }}</a><a href="/trades/{{ next.slug }}/"><span>Next</span>{{ next.name }}</a></nav>
+</article>
+{% endblock %}

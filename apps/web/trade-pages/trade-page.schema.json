@@ -1,0 +1,10 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"BuildAndDo trade page","type":"object","additionalProperties":false,
+"required":["slug","name","icon","group","persona","services","price","ask","facts","worked","interview","lesson"],
+"properties":{"slug":{"type":"string","pattern":"^[a-z0-9-]+$"},"name":{"type":"string","maxLength":40},"icon":{"type":"string"},"group":{"type":"string"},
+"persona":{"type":"object","additionalProperties":false,"required":["name","does","says","chief","kind"],"properties":{"name":{"type":"string"},"does":{"type":"string"},"says":{"type":"string"},"chief":{"type":"string"},"kind":{"const":"AI agent"}}},
+"services":{"type":"array","minItems":6,"maxItems":6,"items":{"type":"object","additionalProperties":false,"required":["name","what","asks_first"],"properties":{"name":{"type":"string"},"what":{"type":"string"},"asks_first":{"type":"string"}}}},
+"price":{"type":"array","minItems":3,"items":{"type":"string"}},"ask":{"type":"array","minItems":3,"items":{"type":"string"}},
+"facts":{"type":"array","minItems":5,"items":{"type":"object","additionalProperties":false,"required":["id","kind","claim","publisher","title","url"],"properties":{"id":{"type":"string"},"kind":{"enum":["license","permit","code","safety","consumer","method","price"]},"claim":{"type":"string","minLength":20},"publisher":{"type":"string"},"title":{"type":"string"},"url":{"type":"string","pattern":"^https://"}}}},
+"worked":{"type":"object","additionalProperties":false,"required":["question","working","answer"],"properties":{"question":{"type":"string"},"working":{"type":"string"},"answer":{"type":"string"}}},
+"interview":{"type":"object","additionalProperties":false,"required":["score","passed","bars","quote","left_out"],"properties":{"score":{"type":"integer","minimum":0,"maximum":100},"passed":{"type":"boolean"},"bars":{"type":"array","minItems":6,"maxItems":6},"quote":{"type":["object","null"]},"left_out":{"type":["object","null"]}}},
+"lesson":{"type":"object","required":["outcomes","why","practice","evidence"]}}}
