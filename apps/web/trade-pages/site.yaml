@@ -1,0 +1,42 @@
+# ─── CGRF Header ───────────────────────────────────────────────
+# File:        apps/web/trade-pages/site.yaml
+# Stage:       07_BUILD
+# SRS:         SRS-BUILDANDDO-TRADES-001
+# CAPS:        pending
+# CK:          pending
+# Dispatch:    VCC-BUILDANDDO-TRADES-001
+# Seat:        BITS-CODEGEN
+# Owner:       Citadel Nexus Inc.
+# Created:     2026-12-26
+# Depends:     apps/web/trade-pages/render.py
+# EnumType:    ConfigDoc
+# EnumEdges:   CONSUMES apps/web/trade-pages/trades.json
+# DAG Node:    none
+# Intent:      Hold the words and links every trade page shares.
+# ───────────────────────────────────────────────────────────────
+place: Houston, Texas
+read_on: December 26, 2026
+lessons_live: false
+groups:
+- Water, heat and power
+- Building and repair
+- Cleaning and outdoors
+- Vehicles and moving
+- People, food and pets
+- Money, law and software
+- Emergency and fire
+nav:
+- - Challenge
+  - /hostinger-challenge
+- - Platform
+  - /platform
+- - Practice
+  - /practice
+- - Roadmap
+  - /roadmap
+- - Classrooms
+  - /classrooms
+- - Docs
+  - /docs
+- - Guildmasters
+  - /guild

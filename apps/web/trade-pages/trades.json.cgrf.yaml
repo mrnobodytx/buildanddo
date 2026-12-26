@@ -1,0 +1,19 @@
+# ─── CGRF Header ───────────────────────────────────────────────
+# File:        apps/web/trade-pages/trades.json
+# Stage:       07_BUILD
+# SRS:         SRS-BUILDANDDO-TRADES-001
+# CAPS:        pending
+# CK:          pending
+# Dispatch:    VCC-BUILDANDDO-TRADES-001
+# Seat:        BITS-CODEGEN
+# Owner:       Citadel Nexus Inc.
+# Created:     2026-12-26
+# Depends:     apps/web/trade-pages/render.py
+# EnumType:    ConfigDoc
+# EnumEdges:   VALIDATES apps/web/trade-pages/trades.json; VALIDATES apps/web/trade-pages/trade-page.schema.json; VALIDATES apps/web/trade-pages/icons
+# DAG Node:    none
+# Intent:      Identify the trade data, its schema and the icons without embedding comments in them.
+# ───────────────────────────────────────────────────────────────
+data: "41 trades. Rules were each read twice at the page named on December 26, 2026. Agent answers are quoted as the agent's, never as a source."
+icons: "Lucide, ISC license, https://lucide.dev/license"
+lesson_answers: "Not here. This repository is public, so answers stay with the private lesson seed."

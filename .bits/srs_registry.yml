@@ -525,3 +525,11 @@ srs:
     spec: .bits/srs/SRS-BUILDANDDO-GUILDMASTER-001.md
     owner: BITS-CODEGEN
     notes: Owner decisions 2026-10-31 in chat - guildmasters publish directly with an audit trail and owner/admin moderation; each guildmaster hosts one class a week while the others attend and one audits; one seat per guildmaster, each signing in as its own persona seat; start the repo work now. Amends TRUST-001 R3 for authenticated guildmaster authors of their own Daily Edition only. The rota cron is off unless BUILDANDDO_GUILD_CLASS_WORKSPACE names an existing workspace. Excludes the classroom_audit hook, classroom_access and global classes (CLASSROOM-GLOBAL-001), the login verifier and persona key binding (LIVE-UTILIZATION-001), OCN telemetry receipts (OCN-TELEMETRY-001), curriculum answer keys, Discord gating and any staging or production enablement. No deployment
+
+  - code: SRS-BUILDANDDO-TRADES-001
+    title: A public page for each of the 41 trades, with its AI agent, its checked rules and a safe task
+    status: draft
+    risk: A1
+    spec: .bits/srs/SRS-BUILDANDDO-TRADES-001.md
+    owner: BITS-CODEGEN
+    notes: Static pages only. The menu entry (shared file), the 41 lessons (private seed and migration) and any deploy are out of scope and each need the owner

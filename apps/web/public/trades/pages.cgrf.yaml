@@ -1,0 +1,18 @@
+# ─── CGRF Header ───────────────────────────────────────────────
+# File:        apps/web/public/trades/pages.cgrf.yaml
+# Stage:       07_BUILD
+# SRS:         SRS-BUILDANDDO-TRADES-001
+# CAPS:        pending
+# CK:          pending
+# Dispatch:    VCC-BUILDANDDO-TRADES-001
+# Seat:        BITS-CODEGEN
+# Owner:       Citadel Nexus Inc.
+# Created:     2026-12-26
+# Depends:     apps/web/trade-pages/render.py
+# EnumType:    ConfigDoc
+# EnumEdges:   VALIDATES apps/web/public/trades
+# DAG Node:    none
+# Intent:      Identify the generated trade pages without editing them by hand.
+# ───────────────────────────────────────────────────────────────
+generated_by: python3 apps/web/trade-pages/render.py
+edit_by_hand: false

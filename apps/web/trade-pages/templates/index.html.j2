@@ -1,0 +1,12 @@
+{% extends "base.html.j2" %}{% from "base.html.j2" import icon with context %}
+{% block main %}
+<div class="wrap">
+<header class="mast solo"><div><p class="eyebrow">The trades</p><h1>Forty-one trades, checked rule by rule.</h1>
+<p class="lede">Pick a trade to see the rules that matter in {{ place }}, what to ask before you hire, a sum to work out and something safe to try today. Each has an AI agent that is still learning it, and its interview marks are shown.</p>
+<p class="tags"><span class="tag ink">{{ n_facts }} rules with sources</span><span class="tag green">{{ n_pass }} agents passed</span><span class="tag amber">{{ 41 - n_pass }} in training</span></p></div></header>
+{% for g in groups %}<section class="grp" aria-labelledby="g{{ loop.index }}"><h2 id="g{{ loop.index }}">{{ g.name }}</h2><ul class="cards">
+{% for t in g.trades %}<li><a href="/trades/{{ t.slug }}/">{{ icon(t.icon, 40, 1.2) }}<span class="nm">{{ t.name }}</span><span class="ds">{{ t.persona.name }} {{ t.persona.does }}.</span><span class="mk"><i style="--v:{{ t.interview.score }}%" class="{{ 'ok' if t.interview.passed }}"></i>{{ t.interview.score }}<span class="vh"> of 100, {{ 'passed' if t.interview.passed else 'in training' }}</span></span></a></li>
+{% endfor %}</ul></section>{% endfor %}
+<p class="note">The bar on each card is the agent's interview mark out of 100. Red means still in training, green means it passed: 70 or more, with sound answers on danger and on a hard customer.</p>
+</div>
+{% endblock %}

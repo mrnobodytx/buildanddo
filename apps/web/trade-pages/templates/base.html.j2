@@ -1,0 +1,31 @@
+{%- macro icon(name, size=24, w=1.5) -%}<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" fill="none" stroke="currentColor" stroke-width="{{ w }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ icons[name] }}</svg>{%- endmacro -%}
+{%- macro wordmark() -%}<span class="wm">Build<i>And</i>Do</span>{%- endmacro -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="https://buildanddo.com{{ path }}">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}"><meta property="og:image" content="https://buildanddo.com/social-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/trades/trades.css">
+<script src="/trades/theme.js"></script>
+<script type="application/ld+json">{{ ld | tojson }}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="bar">
+<a class="home" href="/" aria-label="BuildAndDo home"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" fill="#AD1F1F"/><path d="M52 32h-8l-6 18L26 14l-6 18h-8" fill="none" stroke="#F4F2EB" stroke-width="4.5"/></svg>{{ wordmark() }}</a>
+<nav class="wide" aria-label="Primary"><a href="/trades/"{% if path.startswith('/trades') %} class="on"{% endif %}>Trades</a>{% for n in nav %}<a href="{{ n[1] }}">{{ n[0] }}</a>{% endfor %}</nav>
+<a class="cta" href="/#early-access">Join early access</a>
+<details class="menu"><summary aria-label="Open menu">{{ icon('menu', 20, 2) }}</summary><nav aria-label="Menu"><a href="/trades/" class="on">Trades</a>{% for n in nav %}<a href="{{ n[1] }}">{{ n[0] }}</a>{% endfor %}<a href="/login">Sign in</a><a href="/#early-access">Join early access</a></nav></details>
+</div></header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer class="foot"><div class="wrap"><div>{{ wordmark() }}<p>An educational collaboration platform. Learn with people and AI through real projects, check what happened, and share what you learned.</p></div>
+<nav aria-label="Footer"><a href="/trades/">All trades</a><a href="/guild">Meet the guildmasters</a><a href="/practice">Practice library</a><a href="/contact">Contact</a></nav>
+<p class="fine">Trade agents are software, not people, and hold no license. Rules here were checked on {{ read_on }} for {{ place }}. Open the source before you act. Trade icons by Lucide (ISC license).</p></div></footer>
+</body>
+</html>

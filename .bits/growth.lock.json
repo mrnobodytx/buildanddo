@@ -1,9 +1,9 @@
 {
   "progression": {
     "dispatch_tasks": {
-      "done": 219,
-      "progress": 0.8656,
-      "total": 253
+      "done": 222,
+      "progress": 0.8672,
+      "total": 256
     },
     "dispatches": {
       "USO-BUILDANDDO-CRAWL-001": {
@@ -264,6 +264,12 @@
         "tasks_done": 6,
         "tasks_total": 6
       },
+      "VCC-BUILDANDDO-TRADES-001": {
+        "srs": "SRS-BUILDANDDO-TRADES-001",
+        "status": "draft",
+        "tasks_done": 3,
+        "tasks_total": 3
+      },
       "VCC-BUILDANDDO-TRUST-001": {
         "srs": "SRS-BUILDANDDO-TRUST-001",
         "status": "in_progress",
@@ -292,12 +298,13 @@
     "srs": {
       "by_risk": {
         "A0": 2,
-        "A1": 32,
+        "A1": 33,
         "A2": 34,
         "A3": 1
       },
       "by_status": {
         "delivered": 4,
+        "draft": 1,
         "in_progress": 59,
         "proposed": 6
       },
@@ -365,6 +372,7 @@
         "SRS-BUILDANDDO-SUPPLY-001": "in_progress",
         "SRS-BUILDANDDO-TEST-001": "in_progress",
         "SRS-BUILDANDDO-TRADE-ASSIST-001": "in_progress",
+        "SRS-BUILDANDDO-TRADES-001": "draft",
         "SRS-BUILDANDDO-TRUST-001": "in_progress",
         "SRS-BUILDANDDO-UPGRADE-001": "in_progress",
         "SRS-BUILDANDDO-WEB-COVERAGE-001": "in_progress",
@@ -372,7 +380,7 @@
         "SRS-BUILDANDDO-WORKSPACE-001": "in_progress",
         "SRS-BUILDANDDO-WORLD-TWIN-001": "in_progress"
       },
-      "total": 69
+      "total": 70
     }
   },
   "schema": "buildanddo.growth-lock/v1",
@@ -383,7 +391,7 @@
     "pocketbase_hooks": 36,
     "pocketbase_migrations": 74,
     "readmes": 51,
-    "tracked_files": 1974
+    "tracked_files": 2073
   },
   "systems": {
     "apps/career": {
@@ -583,19 +591,20 @@
       "test_files": 3
     },
     "apps/web": {
-      "cgrf_coverage": 0.7697,
-      "cgrf_files": 381,
-      "files": 533,
+      "cgrf_coverage": 0.7048,
+      "cgrf_files": 382,
+      "files": 630,
       "lines": {
-        "css": 1101,
-        "data": 1449,
-        "html": 22,
-        "javascript": 79310,
-        "markdown": 129
+        "css": 1193,
+        "data": 9113,
+        "html": 2688,
+        "javascript": 79314,
+        "markdown": 129,
+        "python": 102
       },
       "readme": true,
-      "source_files": 495,
-      "source_lines": 80433,
+      "source_files": 542,
+      "source_lines": 83297,
       "srs_codes": [
         "SRS-BUILDANDDO-BUDDI-001",
         "SRS-BUILDANDDO-BUDDI-003",
@@ -619,6 +628,7 @@
         "SRS-BUILDANDDO-RUM-002",
         "SRS-BUILDANDDO-SITE-001",
         "SRS-BUILDANDDO-TEST-001",
+        "SRS-BUILDANDDO-TRADES-001",
         "SRS-BUILDANDDO-TRUST-001",
         "SRS-BUILDANDDO-UPGRADE-001",
         "SRS-BUILDANDDO-WITNESS-001",
@@ -861,9 +871,9 @@
     }
   },
   "totals": {
-    "cgrf_coverage": 0.8482,
-    "files": 1166,
-    "source_lines": 190814,
+    "cgrf_coverage": 0.8106,
+    "files": 1263,
+    "source_lines": 193678,
     "systems": 25,
     "systems_with_readme": 5,
     "systems_with_tests": 23,
