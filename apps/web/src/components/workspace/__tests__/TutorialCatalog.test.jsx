@@ -22,6 +22,7 @@ import curriculum from '../../../../../pocketbase/pb_migrations/data/starter-tut
 import broadcastCurriculum from '../../../../../pocketbase/pb_migrations/data/broadcast-classroom-lessons.json';
 import authorityCurriculum from '../../../../../pocketbase/pb_migrations/data/authority-repairs-lessons.json';
 import agentMailCurriculum from '../../../../../pocketbase/pb_migrations/data/agent-mail-intake-lessons.json';
+import spottingFakesCurriculum from '../../../../../pocketbase/pb_migrations/data/spotting-fakes-lessons.json';
 import { learningFixture } from '../../../../../../tests/upgrade/tutorial-learning-fixture.mjs';
 import { installGovernment } from '../../../../../../tests/upgrade/government-fixture.mjs';
 import { plain } from '../../../../../../tests/upgrade/admin-fixture.mjs';
@@ -29,6 +30,7 @@ import publicStarter from '../../../../../pocketbase/pb_migrations/data/starter-
 import publicBroadcast from '../../../../../pocketbase/pb_migrations/data/broadcast-classroom-lessons.json?public-lessons';
 import publicAuthority from '../../../../../pocketbase/pb_migrations/data/authority-repairs-lessons.json?public-lessons';
 import publicAgentMail from '../../../../../pocketbase/pb_migrations/data/agent-mail-intake-lessons.json?public-lessons';
+import publicSpottingFakes from '../../../../../pocketbase/pb_migrations/data/spotting-fakes-lessons.json?public-lessons';
 import TutorialCatalog from '@/components/workspace/TutorialCatalog';
 import TutorialsPage from '@/pages/workspace/TutorialsPage';
 import DocsPage from '@/pages/DocsPage';
@@ -59,7 +61,7 @@ const broadcastLesson = broadcastCurriculum.lessons[0];
 const authorityLesson = authorityCurriculum.lessons[0];
 const sourceCases = [broadcastCurriculum, authorityCurriculum];
 const publicLessonCount = curriculum.lessons.length + broadcastCurriculum.lessons.length + authorityCurriculum.lessons.length +
-    agentMailCurriculum.lessons.length;
+    agentMailCurriculum.lessons.length + spottingFakesCurriculum.lessons.length;
 it('opens the saved lesson linked by a classroom and keeps personal progress separate', async () => {
     const user = setupUser();
     renderWithProviders(<TutorialsPage />, { route: `/app/tutorials?lesson=${lesson.id}` });
@@ -118,7 +120,8 @@ it('observes a reader activation in both sinks without the lesson identity or te
 
 describe('complete Field Manual lessons', () => {
     it('bundles the curriculum the catalogue imports without any knowledge-check answer or explanation', () => {
-        const shipped = [...publicStarter.lessons, ...publicBroadcast.lessons, ...publicAuthority.lessons, ...publicAgentMail.lessons];
+        const shipped = [...publicStarter.lessons, ...publicBroadcast.lessons, ...publicAuthority.lessons, ...publicAgentMail.lessons,
+            ...publicSpottingFakes.lessons];
         expect(shipped).toHaveLength(publicLessonCount);
         for (const item of shipped) {
             expect(Object.keys(item.lesson.check).sort()).toEqual(['choices', 'question']);

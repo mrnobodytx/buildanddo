@@ -381,9 +381,9 @@
     "github_workflows": 0,
     "gitlab_jobs": 24,
     "pocketbase_hooks": 36,
-    "pocketbase_migrations": 74,
+    "pocketbase_migrations": 75,
     "readmes": 51,
-    "tracked_files": 1974
+    "tracked_files": 1978
   },
   "systems": {
     "apps/career": {
@@ -517,17 +517,17 @@
       "test_files": 3
     },
     "apps/pocketbase": {
-      "cgrf_coverage": 0.8931,
-      "cgrf_files": 142,
-      "files": 174,
+      "cgrf_coverage": 0.8938,
+      "cgrf_files": 143,
+      "files": 177,
       "lines": {
-        "data": 4002,
-        "javascript": 17661,
+        "data": 4186,
+        "javascript": 17701,
         "typescript": 917
       },
       "readme": false,
-      "source_files": 159,
-      "source_lines": 18578,
+      "source_files": 160,
+      "source_lines": 18618,
       "srs_codes": [
         "SRS-BUILDANDDO-BUDDI-001",
         "SRS-BUILDANDDO-BUDDI-002",
@@ -590,12 +590,12 @@
         "css": 1101,
         "data": 1449,
         "html": 22,
-        "javascript": 79310,
+        "javascript": 79315,
         "markdown": 129
       },
       "readme": true,
       "source_files": 495,
-      "source_lines": 80433,
+      "source_lines": 80438,
       "srs_codes": [
         "SRS-BUILDANDDO-BUDDI-001",
         "SRS-BUILDANDDO-BUDDI-003",
@@ -747,11 +747,11 @@
       "lines": {
         "data": 717,
         "javascript": 50,
-        "python": 24470
+        "python": 24472
       },
       "readme": false,
       "source_files": 54,
-      "source_lines": 24520,
+      "source_lines": 24522,
       "srs_codes": [
         "SRS-BUILDANDDO-AGENTCTX-001",
         "SRS-BUILDANDDO-CHANGELOG-001",
@@ -861,13 +861,13 @@
     }
   },
   "totals": {
-    "cgrf_coverage": 0.8482,
-    "files": 1166,
-    "source_lines": 190814,
+    "cgrf_coverage": 0.8483,
+    "files": 1169,
+    "source_lines": 190861,
     "systems": 25,
     "systems_with_readme": 5,
     "systems_with_tests": 23,
     "test_files": 276,
-    "test_files_unattributed": 130
+    "test_files_unattributed": 131
   }
 }
