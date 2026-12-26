@@ -933,7 +933,7 @@
       "wired_into_ci": true
     }
   ],
-  "generated_at": "2026-11-27T20:02:39.250585+00:00",
+  "generated_at": "2026-12-26T07:55:31.430624+00:00",
   "governance": {
     "files": {
       ".bits/context.md": true,
@@ -1389,6 +1389,13 @@
         "title": "Guildmaster content assist for TradeBuilder and walk-in, slice 1"
       },
       {
+        "code": "SRS-BUILDANDDO-TRADES-001",
+        "risk": "A1",
+        "spec": ".bits/srs/SRS-BUILDANDDO-TRADES-001.md",
+        "status": "draft",
+        "title": "A public page for each of the 41 trades, with its AI agent, its checked rules and a safe task"
+      },
+      {
         "code": "SRS-BUILDANDDO-TRUST-001",
         "risk": "A2",
         "spec": ".bits/srs/SRS-BUILDANDDO-TRUST-001.md",
@@ -1650,11 +1657,11 @@
       "scripts/deploy/staging-readback.sh"
     ],
     "migrations": 86,
-    "python_files": 493,
+    "python_files": 494,
     "services": [
       "praxis_evidence"
     ],
-    "tracked_files": 1975,
+    "tracked_files": 2074,
     "web_source_files": 415
   },
   "schema_version": 1,
@@ -1734,15 +1741,15 @@
         "why": "Competition readiness requires an evidence-backed learning-through-work journey, a reproducible replay and actual submission criteria."
       }
     ],
-    "source_sha256": "68f73a643bd61e8a02807feb5a65b28fe53b29c833cdc6c6509cd639b671e015",
+    "source_sha256": "0ca74ff6151e9feeb677e586299fbb614fdaa443463d0f04c90fb95743160421",
     "state": "PASS"
   },
   "summary": {
     "findings": 64,
     "findings_high": 26,
     "pipelines": 5,
-    "srs_open": 65,
-    "srs_total": 69,
+    "srs_open": 66,
+    "srs_total": 70,
     "unwired_gates": 26
   },
   "tests": {

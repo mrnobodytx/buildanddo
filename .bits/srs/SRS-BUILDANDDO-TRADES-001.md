@@ -53,9 +53,13 @@ interview including what it left out, and one safe task to try.
 
 ## Not verified
 
-- The repository's own checks have not been run on this branch, and `.bits/context.lock.json`
-  has not been regenerated for the new registry entry.
 - Whether the live host serves folders under `/trades/` as the nginx file in this repository does.
+- The checks that need a PocketBase binary or a private lesson key file. Neither was available here.
+
+## Merging
+
+A pull request labelled `actor:agent` on a `bits/SRS-*` branch merges itself once GitLab passes it,
+unless it is a draft. This one stays a draft until the owner says to merge it.
 
 ## Verification
 
